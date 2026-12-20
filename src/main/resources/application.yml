@@ -1,0 +1,82 @@
+server:
+  port: ${PORT:8080}
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:200}
+      min-spare: ${TOMCAT_MIN_SPARE_THREADS:25}
+    accept-count: ${TOMCAT_ACCEPT_COUNT:500}
+    max-connections: ${TOMCAT_MAX_CONNECTIONS:8192}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: event-booking-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/eventbooking;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:30}
+      minimum-idle: ${DB_POOL_MIN_IDLE:10}
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  h2:
+    console:
+      enabled: false
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+          connectiontimeout: 10000
+          timeout: 15000
+          writetimeout: 15000
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:change-this-dev-secret-key-at-least-32-bytes-long-for-hs256!}
+    jwt-expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+  email:
+    # Supported providers: resend | smtp | ethereal
+    provider: ${EMAIL_PROVIDER:ethereal}
+    from: ${EMAIL_FROM:Event Booking <noreply@eventbooking.local>}
+    resend-api-key: ${RESEND_API_KEY:}
+    resend-api-url: ${RESEND_API_URL:https://api.resend.com/emails}
+    smtp-host: ${SMTP_HOST:}
+    smtp-port: ${SMTP_PORT:587}
+    smtp-username: ${SMTP_USERNAME:}
+    smtp-password: ${SMTP_PASSWORD:}
+    smtp-auth: ${SMTP_AUTH:true}
+    smtp-starttls: ${SMTP_STARTTLS:true}
+    ethereal-api-url: ${ETHEREAL_API_URL:https://api.nodemailer.com/user}
+  jobs:
+    enabled: ${JOBS_ENABLED:true}
+    poll-interval-ms: ${JOB_POLL_INTERVAL_MS:1000}
+    batch-size: ${JOB_BATCH_SIZE:25}
+    max-attempts: ${JOB_MAX_ATTEMPTS:5}
+    worker-threads: ${JOB_WORKER_THREADS:4}
+    stale-lock-seconds: ${JOB_STALE_LOCK_SECONDS:120}
+    base-retry-delay-seconds: ${JOB_BASE_RETRY_DELAY_SECONDS:5}
+    max-retry-delay-seconds: ${JOB_MAX_RETRY_DELAY_SECONDS:1800}
+
+logging:
+  level:
+    root: INFO
+    com.eventbooking: INFO

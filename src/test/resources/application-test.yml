@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:eventbooking_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 30
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  security:
+    jwt-secret: test-secret-key-that-is-definitely-longer-than-32-bytes!
+    jwt-expiration-seconds: 3600
+  email:
+    provider: smtp
+    from: Event Booking <noreply@eventbooking.test>
+    smtp-auth: false
+    smtp-starttls: false
+  jobs:
+    enabled: false
+    max-attempts: 3
+    base-retry-delay-seconds: 1
+    max-retry-delay-seconds: 5

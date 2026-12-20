@@ -1,0 +1,65 @@
+services:
+  - type: web
+    name: event-booking-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: event-booking-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: event-booking-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: event-booking-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: event-booking-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: event-booking-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_SECONDS
+        value: "86400"
+      # Email configuration:
+      # Option A (recommended for real inboxes): EMAIL_PROVIDER=resend + RESEND_API_KEY
+      # Option B (any SMTP provider): EMAIL_PROVIDER=smtp + SMTP_HOST/PORT/USERNAME/PASSWORD
+      # Option C (zero-config real SMTP test inbox): EMAIL_PROVIDER=ethereal
+      - key: EMAIL_PROVIDER
+        value: ethereal
+      - key: EMAIL_FROM
+        value: Event Booking <onboarding@resend.dev>
+      - key: RESEND_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "15"
+      - key: TOMCAT_MAX_THREADS
+        value: "200"
+      - key: JOB_WORKER_THREADS
+        value: "4"
+
+databases:
+  - name: event-booking-db
+    plan: free
+    databaseName: eventbooking
+    user: eventbooking
